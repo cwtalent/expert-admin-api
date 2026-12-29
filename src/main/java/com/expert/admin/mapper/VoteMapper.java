@@ -17,6 +17,8 @@ public interface VoteMapper extends BaseMapper<Vote> {
     
     List<Vote> findByExpertId(@Param("expertId") Integer expertId);
     
+    List<Vote> findBySessionGuidAndExpertId(@Param("sessionGuid") String sessionGuid, @Param("expertId") Integer expertId);
+    
     List<Vote> findByProjectTypeId(@Param("projectTypeId") Integer projectTypeId);
     
     Long countDistinctExpertsBySessionAndRound(@Param("sessionGuid") String sessionGuid, @Param("roundNumber") Integer roundNumber);

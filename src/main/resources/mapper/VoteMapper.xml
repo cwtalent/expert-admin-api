@@ -26,6 +26,12 @@
         ORDER BY vote_time DESC
     </select>
     
+    <select id="findBySessionGuidAndExpertId" resultType="com.expert.admin.entity.Vote">
+        SELECT * FROM votes 
+        WHERE session_guid = #{sessionGuid} AND expert_id = #{expertId}
+        ORDER BY round_number ASC, vote_time DESC
+    </select>
+    
     <select id="findByProjectTypeId" resultType="com.expert.admin.entity.Vote">
         SELECT * FROM votes 
         WHERE project_type_id = #{projectTypeId}

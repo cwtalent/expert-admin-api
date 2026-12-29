@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.expert.admin.mapper.VotingSessionRoundMapper">
+    
+    <select id="findBySessionGuidAndRoundNumber" resultType="com.expert.admin.entity.VotingSessionRound">
+        SELECT * FROM voting_session_rounds 
+        WHERE session_guid = #{sessionGuid} AND round_number = #{roundNumber}
+        LIMIT 1
+    </select>
+    
+    <select id="findBySessionGuid" resultType="com.expert.admin.entity.VotingSessionRound">
+        SELECT * FROM voting_session_rounds 
+        WHERE session_guid = #{sessionGuid}
+        ORDER BY round_number ASC
+    </select>
+    
+</mapper>

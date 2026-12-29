@@ -32,6 +32,9 @@ public class VotingSession {
     @TableField("status")
     private String status = "pending";
     
+    @TableField("current_round_number")
+    private Integer currentRoundNumber;
+    
     @TableField("started_at")
     private LocalDateTime startedAt;
     
